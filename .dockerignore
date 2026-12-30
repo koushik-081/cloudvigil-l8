@@ -1,0 +1,9 @@
+```text
+.git
+.venv
+.env
+traces
+__pycache__
+*.pyc
+tests
+README.md
