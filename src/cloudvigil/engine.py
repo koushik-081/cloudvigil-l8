@@ -319,9 +319,12 @@ def execute_run(
                         )
                     ).first()
                     if res is None:
-                        tenant = db.scalars(
-                            select(Tenant).where(Tenant.tenant_id == run.tenant_id).with_for_update()
-                        ).first()
+                        stmt = (
+                            select(Tenant)
+                            .where(Tenant.tenant_id == run.tenant_id)
+                            .with_for_update()
+                        )
+                        tenant = db.scalars(stmt).first()
                         if tenant is not None:
                             tenant.used_vcpu += spec.vcpu
                             tenant.spent_inr += spec.monthly_cost_inr
